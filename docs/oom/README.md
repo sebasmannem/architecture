@@ -32,6 +32,10 @@ for PostgreSQL.
    a clean "out of memory" error. With `OOMPolicy=continue`, the -1000/0
    OOM score split, `MemoryLow` and huge pages, the other instances are
    protected. Limiting active backends and parallelism is the real fix.
+   The page includes a reference configuration for a multi-instance host:
+   huge pages calculated with `shared_memory_size_in_huge_pages`, a commit
+   limit, a slice for all instances, drop-ins per instance, a memory
+   budget per instance, and a test procedure.
    ([cgroups-multi-instance.md](cgroups-multi-instance.md))
 
 ## Open points
