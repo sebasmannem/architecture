@@ -18,6 +18,7 @@ for PostgreSQL.
 | # | Question | Answer |
 |---|---|---|
 | 1 | Can PostgreSQL on a VM still get OOM-killed with `vm.overcommit_memory=2`? | [overcommit-on-vms.md](overcommit-on-vms.md) |
+| 2 | Can systemd cgroups safely stop one instance from exhausting memory for the others on a shared host? | [cgroups-multi-instance.md](cgroups-multi-instance.md) |
 
 ## Key conclusions
 
@@ -26,6 +27,12 @@ for PostgreSQL.
    `overcommit_ratio`, cgroup limits, systemd-oomd and ballooning can all
    still lead to OOM kills. When the commit limit is reached, Patroni gets
    ENOMEM too. ([overcommit-on-vms.md](overcommit-on-vms.md))
+2. **Cgroups contain an instance, they don't make it safe.** A cgroup
+   limit causes an OOM kill and crash recovery inside that instance, not
+   a clean "out of memory" error. With `OOMPolicy=continue`, the -1000/0
+   OOM score split, `MemoryLow` and huge pages, the other instances are
+   protected. Limiting active backends and parallelism is the real fix.
+   ([cgroups-multi-instance.md](cgroups-multi-instance.md))
 
 ## Open points
 
